@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: Volunteer Shift Hub
+  datasource:
+    url: ${VSH_DB_URL:jdbc:postgresql://localhost:5432/volunteer_shift_hub}
+    username: ${VSH_DB_USER:volunteer_shift_hub}
+    password: ${VSH_DB_PASSWORD}
+    hikari:
+      connection-init-sql: SET lock_timeout TO '5s'
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      hibernate.default_batch_fetch_size: 50
+  jackson:
+    mapper:
+      allow-coercion-of-scalars: false
+    deserialization:
+      fail-on-numbers-for-enums: true
+      fail-on-trailing-tokens: true
+      fail-on-unknown-properties: true
+      accept-float-as-int: false
+  servlet:
+    multipart:
+      max-file-size: ${VSH_AVATAR_MAX_BYTES:5242880}B
+      max-request-size: ${VSH_MULTIPART_MAX_REQUEST_BYTES:6291456}B
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+logging:
+  pattern:
+    level: "%5p [%X{correlationId:-}]"
+  level:
+    # Hibernate can include SQL/constraint detail containing user data.
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: 'OFF'
+vsh:
+  jwt-secret: ${VSH_JWT_SECRET}
+  jwt-issuer: ${VSH_JWT_ISSUER:volunteer-shift-hub}
+  jwt-audience: ${VSH_JWT_AUDIENCE:volunteer-shift-hub-api}
+  token-lifetime: ${VSH_JWT_LIFETIME:30m}
+  cors-origins: ${VSH_CORS_ORIGINS:}
+  upload-root: ${VSH_UPLOAD_ROOT:uploads}
+  max-avatar-bytes: ${VSH_AVATAR_MAX_BYTES:5242880}

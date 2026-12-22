@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-volunteer_shift_hub}
+      POSTGRES_USER: ${POSTGRES_USER:-volunteer_shift_hub}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${VSH_DB_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      VSH_DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-volunteer_shift_hub}
+      VSH_DB_USER: ${POSTGRES_USER:-volunteer_shift_hub}
+      VSH_DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      VSH_JWT_SECRET: ${VSH_JWT_SECRET:?Set VSH_JWT_SECRET in .env}
+      VSH_CORS_ORIGINS: ${VSH_CORS_ORIGINS:-}
+      VSH_UPLOAD_ROOT: /app/uploads
+      VSH_DEMO_ENABLED: ${VSH_DEMO_ENABLED:-false}
+    ports:
+      - "127.0.0.1:${VSH_APP_PORT:-8080}:8080"
+    volumes:
+      - avatar-data:/app/uploads
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/8080;
+          printf 'GET /actuator/health HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3;
+          read -r status <&3;
+          [[ "$$status" == *" 200 "* ]]
+      interval: 10s
+      timeout: 4s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  postgres-data:
+  avatar-data:
