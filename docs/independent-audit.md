@@ -72,7 +72,7 @@ Java paths in the tables are relative to `src/main/java/edu/sst/volunteershifthu
 | Testcontainers-managed PostgreSQL startup | PASS | With every `VSH_TEST_POSTGRES_*` process override cleared, Testcontainers connected to Docker Desktop through the Windows named pipe, started `postgres:17.12-bookworm`, and Flyway migrated its randomized schema. The full suite executed on that container. |
 | GitHub Actions local definition | PASS | `actionlint` passed. Inspected `.github/workflows/ci.yml` for JDK 17, Docker/Compose checks, complete `clean verify`, Docker build and commit-named artifacts. Local lint verifies the workflow definition. |
 | GitHub Actions execution and submission | OUTSIDE LOCAL AUDIT | The [GitHub Actions workflow](https://github.com/shambhavishareshtha/volunteer-shift-hub/actions/workflows/ci.yml) records remote results by commit. Course submission is separate. |
-| Delivery docs, student record and viva | PASS | Checked README, API reference, architecture, demo, verification, matrix, and 43-question viva guide against route/service source and changed test design. Roll number is `25BCS10183`. Name and SST email are marked for the student. |
+| Delivery docs, student record and viva | PASS | Checked README, API reference, architecture, demo, verification, matrix, and 43-question viva guide against route/service source and changed test design. The [README](../README.md) records the student's name, SST email and roll number `25BCS10183`. |
 
 ## Syllabus coverage
 
@@ -175,4 +175,4 @@ Invoke-RestMethod http://127.0.0.1:58084/actuator/health
 docker compose -p $project --env-file .env.example stop
 ```
 
-Fill in the name and SST email in the README. Match the submitted commit SHA to its [GitHub Actions run](https://github.com/shambhavishareshtha/volunteer-shift-hub/actions/workflows/ci.yml). Complete the course form and other submission requirements.
+Match the submitted commit SHA to its [GitHub Actions run](https://github.com/shambhavishareshtha/volunteer-shift-hub/actions/workflows/ci.yml). Complete the course form and other submission requirements.

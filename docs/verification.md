@@ -99,4 +99,4 @@ npx --yes newman@6.2.1 run 'postman/Volunteer Shift Hub.postman_collection.json'
 - Docker was unavailable during the original native run. The Docker Desktop follow-up above supersedes that historical blocker.
 
 - The Newman run covered the main workflow. Automated HTTP tests and the restart smoke exercised avatars. The Postman avatar folder requires a manually selected local image file.
-- Fill in the name and SST email before submission. Use the exact commit SHA and matching GitHub Actions run for course evidence.
+- Use the exact commit SHA and matching GitHub Actions run for course evidence.

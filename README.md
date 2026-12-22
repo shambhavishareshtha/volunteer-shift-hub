@@ -5,8 +5,8 @@ Volunteer Shift Hub is a Spring Boot REST API for publishing community events, f
 | Student detail | Value |
 | --- | --- |
 | Roll number | 25BCS10183 |
-| Student name | **[Fill in your name]** |
-| SST email | **[Fill in your SST email]** |
+| Student name | Shambhavi Shareshtha |
+| SST email | shambhavi.25bcs10183@sst.scaler.com |
 | Submission repository | [shambhavishareshtha/volunteer-shift-hub](https://github.com/shambhavishareshtha/volunteer-shift-hub) |
 
 ## Versions
@@ -138,7 +138,7 @@ Lab 02 routes return ordinary lists with `[]` when empty. PUT requires the compl
 
 ## Submission checklist
 
-- [ ] Fill in your name and SST email.
+- [x] Record your name, SST email and roll number.
 - [ ] Run `clean verify` with Docker enabled and keep the unit and integration reports.
 - [ ] Record the submitted commit SHA and its matching [GitHub Actions run](https://github.com/shambhavishareshtha/volunteer-shift-hub/actions/workflows/ci.yml).
 - [ ] Confirm assignment-specific submission fields and any required screenshots or PR evidence. The repository is public for review.
